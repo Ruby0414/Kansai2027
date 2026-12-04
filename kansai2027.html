@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 關西冬日慢旅手帳 | Kyoto & Osaka</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            washi: '#FAF6F0',
+            cream: '#FFFDF9',
+            matcha: '#6B8E6B',
+            matchaLight: '#E8F0E6',
+            terracotta: '#D97757',
+            terracottaLight: '#FCECE6',
+            indigoInk: '#3D405B',
+            sand: '#E6DFD3',
+            gold: '#D4A359',
+            goldLight: '#FDF6E9'
+          },
+          fontFamily: {
+            sans: ['"Zen Maru Gothic"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #3D405B;
+      font-family: 'Zen Maru Gothic', sans-serif;
+      background-image:
+        linear-gradient(to right, rgba(216, 207, 192, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(216, 207, 192, 0.25) 1px, transparent 1px);
+      background-size: 20px 20px;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 96px;
+    }
+
+    .sketch-card {
+      background-color: #FFFDF9;
+      border: 2px solid #D8CFC0;
+      border-radius: 18px 22px 20px 16px / 20px 16px 22px 18px;
+      box-shadow: 3px 4px 0px #E6DFD3;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .guide-highlight {
+      border-color: #D4A359 !important;
+      box-shadow: 0 0 0 3px rgba(212, 163, 89, 0.4), 3px 4px 0px #E6DFD3 !important;
+    }
+
+    .sketch-btn {
+      border: 1.5px solid #3D405B;
+      border-radius: 12px 14px 13px 11px;
+      box-shadow: 2px 2px 0px #3D405B;
+      transition: all 0.12s ease;
+    }
+    .sketch-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0px #3D405B;
+    }
+
+    .alert-badge {
+      background-color: #FCECE6;
+      border: 1.5px dashed #D97757;
+      color: #B84A27;
+      border-radius: 12px;
+    }
+
+    .pass-badge {
+      background-color: #E8F0E6;
+      border: 1.5px solid #6B8E6B;
+      color: #466646;
+      border-radius: 999px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    input[type="range"].day-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: #E6DFD3;
+      border-radius: 999px;
+      outline: none;
+      border: 1px solid #CFC5B4;
+    }
+    input[type="range"].day-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F6D365;
+      border: 2px solid #3D405B;
+      box-shadow: 1px 2px 0px #3D405B;
+      cursor: pointer;
+    }
+    input[type="range"].day-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #F6D365;
+      border: 2px solid #3D405B;
+      box-shadow: 1px 2px 0px #3D405B;
+      cursor: pointer;
+    }
+
+    .washi-tape {
+      position: relative;
+    }
+    .washi-tape::before {
+      content: '';
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 76px;
+      height: 20px;
+      background-color: rgba(107, 142, 107, 0.28);
+      border-left: 1px dashed rgba(255,255,255,0.6);
+      border-right: 1px dashed rgba(255,255,255,0.6);
+    }
+
+    .calc-key {
+      background-color: #FFFDF9;
+      border: 1.5px solid #D8CFC0;
+      border-radius: 12px;
+      box-shadow: 0 2px 0 #D8CFC0;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 10px 0;
+      text-align: center;
+      user-select: none;
+    }
+    .calc-key:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .calc-op {
+      background-color: #E8F0E6;
+      color: #466646;
+    }
+    .calc-eq {
+      background-color: #D97757;
+      color: #FFFDF9;
+      border-color: #B84A27;
+      box-shadow: 0 2px 0 #B84A27;
+    }
+  </style>
+</head>
+<body class="max-w-md mx-auto min-h-screen relative">
+
+  <!-- 頂部列 -->
+  <header class="sticky top-0 z-30 bg-washi/95 backdrop-blur-sm border-b-2 border-sand px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-9 h-9 rounded-full bg-matcha text-white flex items-center justify-center shadow-sm flex-shrink-0">
+        <i class="fa-solid fa-torii-gate text-sm"></i>
+      </div>
+      <div class="truncate">
+        <span class="block text-[10px] font-bold tracking-widest text-matcha uppercase leading-none">ITINERARY</span>
+        <h1 class="font-bold text-base tracking-wide text-indigoInk leading-tight truncate">2027 關西冬日慢旅</h1>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-1.5 flex-shrink-0">
+      <button onclick="toggleTopPanel('weather')" class="text-xs bg-cream border border-sand px-2.5 py-1.5 rounded-full font-bold text-indigoInk flex items-center gap-1 shadow-sm active:scale-95">
+        <i class="fa-solid fa-cloud-sun text-gold"></i>
+        <span>天氣</span>
+      </button>
+      <button onclick="toggleTopPanel('flight')" class="text-xs bg-cream border border-sand px-2.5 py-1.5 rounded-full font-bold text-indigoInk flex items-center gap-1 shadow-sm active:scale-95">
+        <i class="fa-solid fa-plane-departure text-terracotta"></i>
+        <span>航班</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 航班資訊面板 -->
+  <div id="flightModal" class="hidden px-4 pt-3">
+    <div class="sketch-card p-4 bg-goldLight/60 border-gold/60 relative">
+      <button onclick="document.getElementById('flightModal').classList.add('hidden')" class="absolute top-3 right-3 text-gray-400 hover:text-indigoInk">
+        <i class="fa-solid fa-circle-xmark text-xl"></i>
+      </button>
+      <h2 class="font-bold text-base text-indigoInk mb-2.5 flex items-center gap-1.5">
+        <i class="fa-solid fa-ticket text-terracotta"></i> 往返航班時刻表
+      </h2>
+      <div class="space-y-2.5 text-sm">
+        <div class="bg-cream p-3 rounded-xl border border-sand">
+          <span class="inline-block px-2 py-0.5 bg-matcha text-white rounded text-xs font-bold mb-1">去程 2027/01/30 (Sat) ・ CI156</span>
+          <div class="font-bold text-base">08:05 桃園機場 T2 - 11:35 大阪關西機場 T1</div>
+          <div class="text-gray-600 mt-0.5 text-xs"><i class="fa-solid fa-bus text-matcha mr-1"></i>搭利木津巴士至京都八條口下車</div>
+        </div>
+        <div class="bg-cream p-3 rounded-xl border border-sand">
+          <span class="inline-block px-2 py-0.5 bg-terracotta text-white rounded text-xs font-bold mb-1">回程 2027/02/14 (Sun) ・ CI173</span>
+          <div class="font-bold text-base">19:00 大阪關西機場 T1 - 21:25 桃園機場 T2</div>
+          <div class="text-gray-600 mt-0.5 text-xs"><i class="fa-solid fa-bus text-terracotta mr-1"></i>大阪梅田（阪急三番街）搭乘利木津巴士前往關西機場</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 天氣查詢連結面板 -->
+  <div id="weatherModal" class="hidden px-4 pt-3">
+    <div class="sketch-card p-4 bg-cream relative">
+      <button onclick="document.getElementById('weatherModal').classList.add('hidden')" class="absolute top-3 right-3 text-gray-400 hover:text-indigoInk">
+        <i class="fa-solid fa-circle-xmark text-xl"></i>
+      </button>
+      <h2 class="font-bold text-base text-indigoInk mb-1 flex items-center gap-1.5">
+        <i class="fa-solid fa-cloud-sun text-gold"></i> 關西・山陽天氣預報查詢
+      </h2>
+      <p class="text-xs text-gray-500 mb-3">出發前或當日出門前可點選各地氣象連結查看最新氣溫與降雨機率：</p>
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+        <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=260000" target="_blank" rel="noopener"
+          class="bg-washi border border-sand rounded-xl p-2.5 flex items-center justify-between hover:border-matcha">
+          <span>京都府預報 (JMA)</span><i class="fa-solid fa-arrow-up-right-from-square text-matcha"></i>
+        </a>
+        <a href="https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=270000" target="_blank" rel="noopener"
+          class="bg-washi border border-sand rounded-xl p-2.5 flex items-center justify-between hover:border-matcha">
+          <span>大阪府預報 (JMA)</span><i class="fa-solid fa-arrow-up-right-from-square text-matcha"></i>
+        </a>
+        <a href="https://tenki.jp/forecast/6/30/6010/" target="_blank" rel="noopener"
+          class="bg-washi border border-sand rounded-xl p-2.5 flex items-center justify-between hover:border-matcha">
+          <span>滋賀・大津/近江</span><i class="fa-solid fa-arrow-up-right-from-square text-terracotta"></i>
+        </a>
+        <a href="https://tenki.jp/forecast/6/31/6310/" target="_blank" rel="noopener"
+          class="bg-washi border border-sand rounded-xl p-2.5 flex items-center justify-between hover:border-matcha">
+          <span>兵庫・神戶/姬路</span><i class="fa-solid fa-arrow-up-right-from-square text-terracotta"></i>
+        </a>
+        <a href="https://tenki.jp/forecast/6/29/5910/" target="_blank" rel="noopener"
+          class="bg-washi border border-sand rounded-xl p-2.5 flex items-center justify-between hover:border-matcha">
+          <span>奈良縣天氣</span><i class="fa-solid fa-arrow-up-right-from-square text-terracotta"></i>
+        </a>
+        <a href="https://tenki.jp/forecast/7/36/6610/" target="_blank" rel="noopener"
+          class="bg-washi border border-sand rounded-xl p-2.5 flex items-center justify-between hover:border-matcha">
+          <span>岡山・倉敷天氣</span><i class="fa-solid fa-arrow-up-right-from-square text-terracotta"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 1: OVERVIEW 旅程總覽（上下排列） ==================== -->
+  <main id="tab-overview" class="hidden px-3.5 pt-4 space-y-3">
+    <div class="flex items-center justify-between px-0.5">
+      <div>
+        <div class="text-[10px] font-bold tracking-widest text-gray-400 uppercase">THE WHOLE TRIP</div>
+        <h2 class="font-serif text-xl font-bold text-indigoInk">旅程總覽（2027/01/30–02/14）</h2>
+      </div>
+      <span class="px-2.5 py-1 rounded-full border border-sand bg-cream text-xs font-bold text-indigoInk">16 天</span>
+    </div>
+
+    <div id="overviewCardsContainer" class="space-y-3"></div>
+  </main>
+
+  <!-- ==================== TAB 2: PLAN 各日行程 ==================== -->
+  <main id="tab-plan" class="px-3.5 pt-3 space-y-3">
+    <div id="daySelector" class="flex gap-2 overflow-x-auto no-scrollbar py-1"></div>
+
+    <div class="bg-cream border border-sand rounded-2xl px-3.5 py-2 space-y-1">
+      <div class="flex items-center justify-between text-[11px] font-bold text-gray-500">
+        <span><i class="fa-solid fa-sliders text-matcha mr-1"></i>左右拖曳選日期</span>
+        <span id="daySliderLabel" class="text-indigoInk">DAY 01・01/30 (週六)</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="text-[11px] font-bold text-gray-400">01/30</span>
+        <input type="range" id="daySlider" min="1" max="16" value="1"
+          oninput="onDaySliderChange(this.value)" class="day-slider flex-1" aria-label="左右選日期拉桿" />
+        <span class="text-[11px] font-bold text-gray-400">02/14</span>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 px-0.5">
+      <div class="min-w-0">
+        <div id="dayMetaTop" class="text-[11px] font-bold tracking-wider text-gray-500 uppercase">DAY 01・01/30（週六）</div>
+        <div class="flex items-center gap-2">
+          <h2 id="daySubHeading" class="font-bold text-lg text-indigoInk truncate">出發日</h2>
+          <span id="dayRegionBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-matchaLight text-matcha flex-shrink-0">京都篇</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button type="button" onclick="toggleExpandAllStops()" id="expandAllBtn"
+          class="sketch-btn bg-cream text-indigoInk px-2.5 py-1.5 text-xs font-bold">
+          全部展開
+        </button>
+        <button type="button" onclick="openAddStopForm()"
+          class="sketch-btn bg-[#F6D365] text-indigoInk px-2.5 py-1.5 text-xs font-bold">
+          + 新增
+        </button>
+      </div>
+    </div>
+
+    <div id="dayContent" class="space-y-3"></div>
+
+    <div class="flex items-center justify-between gap-3 pt-1">
+      <button id="prevDayBottomBtn" onclick="changeDay(-1)"
+        class="sketch-btn flex-1 py-2.5 bg-cream text-indigoInk font-bold text-sm flex items-center justify-center gap-1.5 disabled:opacity-35 disabled:pointer-events-none">
+        <span>&lt;</span> 上一天
+      </button>
+      <button id="nextDayBottomBtn" onclick="changeDay(1)"
+        class="sketch-btn flex-1 py-2.5 bg-matcha text-white font-bold text-sm flex items-center justify-center gap-1.5 disabled:opacity-35 disabled:pointer-events-none">
+        下一天 <span>&gt;</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 3: GUIDE 深度導覽 ==================== -->
+  <main id="tab-guide" class="hidden px-4 pt-4 space-y-5">
+    <div class="text-center space-y-1">
+      <span class="text-xs tracking-widest uppercase text-matcha font-bold">Kansai Travel Zine</span>
+      <h2 class="font-serif text-2xl font-bold text-indigoInk">關西・山陽景點美食伴手禮指南</h2>
+      <p class="text-sm text-gray-500">精選景點地圖、建議吃的美食與建議買的伴手禮</p>
+    </div>
+
+    <div id="guideReturnBar" class="hidden sketch-card px-3.5 py-2.5 bg-goldLight/80 border-gold flex items-center justify-between gap-2">
+      <span id="guideReturnText" class="text-xs font-bold text-indigoInk">已為您定位對應景點指南</span>
+      <button onclick="returnToPlanDay()" class="sketch-btn bg-matcha text-white text-xs font-bold px-3 py-1 whitespace-nowrap">
+        <i class="fa-solid fa-arrow-left mr-1"></i>回行程
+      </button>
+    </div>
+
+    <div class="flex gap-1.5 justify-center flex-wrap" id="guideFilter">
+      <button onclick="filterGuide('all', this)" data-cat="all" class="guide-pill active px-3 py-1.5 rounded-full text-xs font-bold bg-indigoInk text-white">全部指南</button>
+      <button onclick="filterGuide('kyoto', this)" data-cat="kyoto" class="guide-pill px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-sand text-indigoInk">宇治・二條城・錦市場</button>
+      <button onclick="filterGuide('osaka', this)" data-cat="osaka" class="guide-pill px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-sand text-indigoInk">奈良・黑門・天神橋筋</button>
+      <button onclick="filterGuide('okayama', this)" data-cat="okayama" class="guide-pill px-3 py-1.5 rounded-full text-xs font-bold bg-cream border border-sand text-indigoInk">岡山及倉敷</button>
+    </div>
+
+    <div id="guideList" class="space-y-5"></div>
+  </main>
+
+  <!-- ==================== TAB 4: PREP 行前準備清單 ==================== -->
+  <main id="tab-prep" class="hidden px-4 pt-4 space-y-4">
+    <div class="sketch-card p-4 washi-tape mt-2 space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs font-bold text-matcha uppercase tracking-wider">Check list</span>
+          <h2 class="font-serif text-xl font-bold text-indigoInk">行前準備清單</h2>
+        </div>
+        <span id="prepProgressBadge" class="px-3 py-1 rounded-full bg-matchaLight text-matcha text-xs font-bold">0 / 0 完成</span>
+      </div>
+
+      <div class="space-y-2 bg-washi border border-sand rounded-2xl p-2.5">
+        <div class="flex gap-2">
+          <select id="newPrepGroup" class="bg-cream border border-sand rounded-xl px-2.5 py-2 text-xs font-bold text-indigoInk focus:outline-none focus:border-matcha">
+            <option value="其他" selected>其他</option>
+            <option value="證件、預約與票券">證件、預約與票券</option>
+            <option value="現金、支付與網路">現金、支付與網路</option>
+            <option value="冬日衣物與隨身小物">冬日衣物與隨身小物</option>
+          </select>
+          <input type="text" id="newPrepText" onkeydown="if(event.key==='Enter') addPrepItem()" placeholder="輸入準備項目..."
+            class="flex-1 min-w-0 bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-matcha" />
+          <button type="button" onclick="addPrepItem()" class="sketch-btn bg-matcha text-white px-3.5 py-2 text-xs font-bold whitespace-nowrap">
+            <i class="fa-solid fa-plus mr-1"></i>加入
+          </button>
+        </div>
+      </div>
+
+      <div id="prepChecklistContainer" class="space-y-3 pt-1"></div>
+    </div>
+  </main>
+
+  <!-- ==================== TAB 5: WALLET 記帳與匯率 ==================== -->
+  <main id="tab-wallet" class="hidden px-4 pt-4 space-y-4">
+    <div class="sketch-card p-4 washi-tape mt-2">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-base flex items-center gap-1.5">
+          <i class="fa-solid fa-calculator text-terracotta"></i> 日幣算式換算機
+        </h2>
+        <div class="flex items-center gap-1 bg-washi px-2.5 py-1 rounded-xl border border-sand">
+          <span class="text-xs text-gray-500">1 JPY =</span>
+          <input type="number" id="exchangeRate" step="0.0001" value="0.215" onchange="saveRate()" class="w-16 text-right font-bold text-sm bg-transparent border-b border-matcha focus:outline-none text-indigoInk" />
+          <span class="text-xs text-gray-500">TWD</span>
+        </div>
+      </div>
+
+      <div class="bg-washi border-2 border-sand rounded-2xl p-3 mb-3 text-right">
+        <div id="calcFormula" class="text-sm text-gray-500 h-5 overflow-x-auto no-scrollbar font-mono">0</div>
+        <div class="flex items-baseline justify-between mt-1">
+          <span class="text-sm font-bold text-matcha">¥ JPY</span>
+          <span id="calcJpyResult" class="text-2xl font-bold text-indigoInk tracking-tight">0</span>
+        </div>
+        <div class="flex items-baseline justify-between border-t border-dashed border-sand mt-1.5 pt-1.5">
+          <span class="text-sm font-bold text-terracotta">≈ NT$ TWD</span>
+          <span id="calcTwdResult" class="text-xl font-bold text-terracotta">0</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-4 gap-2 mb-3">
+        <button onclick="calcInput('C')" class="calc-key text-terracotta">C</button>
+        <button onclick="calcInput('DEL')" class="calc-key"><i class="fa-solid fa-delete-left text-base"></i></button>
+        <button onclick="calcInput('/')" class="calc-key calc-op">÷</button>
+        <button onclick="calcInput('*')" class="calc-key calc-op">×</button>
+
+        <button onclick="calcInput('7')" class="calc-key">7</button>
+        <button onclick="calcInput('8')" class="calc-key">8</button>
+        <button onclick="calcInput('9')" class="calc-key">9</button>
+        <button onclick="calcInput('-')" class="calc-key calc-op">−</button>
+
+        <button onclick="calcInput('4')" class="calc-key">4</button>
+        <button onclick="calcInput('5')" class="calc-key">5</button>
+        <button onclick="calcInput('6')" class="calc-key">6</button>
+        <button onclick="calcInput('+')" class="calc-key calc-op">+</button>
+
+        <button onclick="calcInput('1')" class="calc-key">1</button>
+        <button onclick="calcInput('2')" class="calc-key">2</button>
+        <button onclick="calcInput('3')" class="calc-key">3</button>
+        <button onclick="calcEqual()" class="calc-key calc-eq row-span-2 flex items-center justify-center">=</button>
+
+        <button onclick="calcInput('0')" class="calc-key col-span-2">0</button>
+        <button onclick="calcInput('.')" class="calc-key">.</button>
+      </div>
+
+      <div class="border-t-2 border-dashed border-sand pt-3 space-y-2.5">
+        <div class="text-sm font-bold text-indigoInk flex items-center justify-between">
+          <span><i class="fa-solid fa-pen-to-square text-matcha mr-1"></i>新增旅遊花費紀錄</span>
+          <button onclick="fillAmountFromCalc()" class="text-xs text-matcha underline">帶入上方金額</button>
+        </div>
+        <div class="grid grid-cols-5 gap-2">
+          <input type="text" id="expenseName" placeholder="品項 (如: 檸檬的牛舌)" class="col-span-3 bg-washi border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-matcha" />
+          <input type="number" id="expenseJpy" placeholder="日幣金額" class="col-span-2 bg-washi border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-matcha" />
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="flex-1 bg-washi border border-dashed border-matcha rounded-xl px-3 py-2 text-xs text-center text-matcha font-medium cursor-pointer hover:bg-matchaLight/50 truncate">
+            <i class="fa-solid fa-camera mr-1"></i>
+            <span id="photoLabel">附收據 / 戰利品照片 (選填)</span>
+            <input type="file" id="expensePhoto" accept="image/*" onchange="handlePhotoSelect(event)" class="hidden" />
+          </label>
+          <button onclick="addExpense()" class="sketch-btn bg-matcha text-white px-4 py-2 text-sm font-bold whitespace-nowrap">
+            <i class="fa-solid fa-plus mr-1"></i>記一筆
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sketch-card p-4">
+      <div class="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-sand">
+        <div>
+          <span class="text-xs text-gray-500 block">累積旅遊總支出</span>
+          <div class="flex items-baseline gap-2">
+            <span id="totalJpy" class="text-xl font-bold text-indigoInk">¥0</span>
+            <span id="totalTwd" class="text-sm font-bold text-terracotta">(約 NT$0)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button onclick="exportExpensesExcel()" class="sketch-btn bg-goldLight text-[#8A5A10] border-gold px-2.5 py-1.5 text-xs font-bold flex items-center gap-1">
+            <i class="fa-solid fa-file-excel text-matcha"></i> 匯出 EXCEL
+          </button>
+          <button onclick="clearAllExpenses()" class="text-xs text-gray-400 hover:text-terracotta px-1.5 py-1">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="expenseList" class="space-y-2.5"></div>
+    </div>
+  </main>
+
+  <!-- 底部導航列 -->
+  <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-cream/95 backdrop-blur-md border-t-2 border-sand px-2 py-2 flex justify-around items-center z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
+    <button onclick="switchTab('overview')" id="nav-overview" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-medium">
+      <div class="w-9 h-7 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-table-columns text-sm"></i>
+      </div>
+      <span class="text-[10px]">總覽</span>
+    </button>
+
+    <button onclick="switchTab('plan')" id="nav-plan" class="nav-btn flex flex-col items-center gap-0.5 text-matcha font-bold">
+      <div class="w-9 h-7 rounded-full bg-matchaLight flex items-center justify-center">
+        <i class="fa-solid fa-calendar-day text-sm"></i>
+      </div>
+      <span class="text-[10px]">行程</span>
+    </button>
+
+    <button onclick="switchTab('guide')" id="nav-guide" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-medium">
+      <div class="w-9 h-7 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-book-open text-sm"></i>
+      </div>
+      <span class="text-[10px]">GUIDE</span>
+    </button>
+
+    <button onclick="switchTab('prep')" id="nav-prep" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-medium">
+      <div class="w-9 h-7 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-list-check text-sm"></i>
+      </div>
+      <span class="text-[10px]">PREP</span>
+    </button>
+
+    <button onclick="switchTab('wallet')" id="nav-wallet" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400 font-medium">
+      <div class="w-9 h-7 rounded-full flex items-center justify-center">
+        <i class="fa-solid fa-wallet text-sm"></i>
+      </div>
+      <span class="text-[10px]">WALLET</span>
+    </button>
+  </nav>
+
+  <script>
+    const defaultItineraryData = [
+      {
+        day: 1, date: "01/30", week: "Sat", weekZh: "週六", region: "京都篇",
+        subHeading: "出發日",
+        title: "抵達關西・京都車站逛街與茶香採買",
+        pass: null,
+        warning: "CI156 08:05 桃園機場 T2 - 11:35 大阪關西機場 T1｜搭利木津巴士至八條口下車",
+        stops: [
+          { timeLabel: "08:05", name: "搭機 CI156 桃園機場 T2 → 大阪關西機場 T1", subtitle: "TPE 桃園 → KIX 關西", status: "已確認", note: "08:05 桃園機場 T2 起飛，11:35 抵達大阪關西機場 T1", map: "Taoyuan Airport Terminal 2", type: "flight" },
+          { timeLabel: "11:35", name: "抵達關西機場 → 搭利木津巴士至京都八條口下車 → 京都車站逛街", subtitle: "京都車站八條口周邊", status: "已確認", note: "搭乘利木津巴士直達京都車站八條口，前往京都車站周邊逛街", map: "Kyoto Station Hachijo Exit", type: "transport" },
+          { timeLabel: "未定", name: "買抹茶粉：JR京都伊勢丹店官網於3日前預約買丸久小山園抹茶粉、中村藤吉京都站店買抹茶 / HO HO HOJICHA 京都站店買焙茶", subtitle: "JR京都伊勢丹 / 京都站周邊", status: "待確認", note: "留意 JR京都伊勢丹店 3 日前官網預約與各店採買品項", map: "Nakamura Tokichi Kyoto Station", guideId: "uji", type: "shop" },
+          { timeLabel: "晚餐", name: "晚餐(預約:檸檬的牛舌)", subtitle: "京都・預約晚餐", status: "已預約", note: "已安排預約晚餐：檸檬的牛舌", map: "Gyutan Lemon Kyoto", highlight: true, type: "food" }
+        ]
+      },
+      {
+        day: 2, date: "01/31", week: "Sun", weekZh: "週日", region: "滋賀琵琶湖",
+        subHeading: "琵琶湖・近江八幡",
+        title: "琵琶湖／浮御堂・近江八幡水鄉與壽喜燒",
+        pass: null,
+        warning: "01/31 提供【方案A】與【方案B】雙路線對照，可依當天大津天氣與預約狀況選擇",
+        plansAB: [
+          {
+            code: "方案 A",
+            tag: "遊船路線",
+            title: "大津港／琵琶湖汽船密西根號",
+            desc: "KKday、Klook 平台或琵琶湖汽船官網預訂；亦可依當天大津天氣狀況於平台或現場購票。"
+          },
+          {
+            code: "方案 B",
+            tag: "湖畔古剎",
+            title: "堅田站 → 浮御堂（滿月寺）",
+            desc: "搭電車前往堅田站造訪湖上浮御堂（滿月寺），再接續近江八幡行程。"
+          }
+        ],
+        stops: [
+          { timeLabel: "上午", name: "京都車站 → 方案A：大津港／琵琶湖汽船密西根號 / 方案B：堅田站→浮御堂（滿月寺）", subtitle: "滋賀琵琶湖路線", status: "待確認", note: "依當日天氣與預約情況選擇方案 A 或方案 B 前往滋賀", map: "Biwako Kisen Otsu Port", type: "spot" },
+          { timeLabel: "白天", name: "JR 近江八幡站 → La Collina (9:00-18:00) → 日牟禮八幡宮 → 八幡堀運河", subtitle: "近江牛・鮒壽司・近江什錦麵・八幡山纜車", status: "待確認", note: "品嚐近江牛、鮒壽司、近江什錦麵，並可搭配八幡山纜車（營業時間 9:00-18:00）", map: "Hachiman-bori Moat", type: "spot" },
+          { timeLabel: "晚餐", name: "JR 近江八幡站 → 回京都車站 → 晚餐(預約:壽喜燒)", subtitle: "京都車站・預約晚餐", status: "已預約", note: "搭車返回京都車站並享用已預約之壽喜燒晚餐", map: "Kyoto Station", highlight: true, type: "food" }
+        ]
+      },
+      {
+        day: 3, date: "02/01", week: "Mon", weekZh: "週一", region: "京都篇",
+        subHeading: "二條城・下鴨・錦市場",
+        title: "京都朝食・御金神社・二條城・下鴨神社與錦市場",
+        pass: null,
+        warning: "留意京都朝食預約、二條城參觀時間與茶鋪採買行程",
+        stops: [
+          { timeLabel: "早晨", name: "京都朝食(預約) → 御金神社 → 二條城 → 京都御苑/京都御所", subtitle: "中京區・上京區", status: "已預約", note: "預約京都朝食後參拜御金神社，走訪二條城與京都御苑/京都御所", map: "Nijo Castle", guideId: "nijo", type: "spot" },
+          { timeLabel: "午後", name: "鴨川 → 下鴨神社「糺之森」 樹林步道 → 鴨川", subtitle: "左京區・糺之森", status: "待確認", note: "漫步鴨川與下鴨神社「糺之森」樹林步道", map: "Shimogamo Shrine Tadasu no Mori", type: "spot" },
+          { timeLabel: "下午", name: "錦市場 → 河原町/<JR京都伊勢丹店-一保堂茶鋪/丸久小山園西洞院店/YUGEN祇園店>", subtitle: "錦市場・河原町・茶舖", status: "待確認", note: "逛錦市場美食與河原町，並採買茶葉／抹茶", map: "Nishiki Market Kyoto", guideId: "nishiki", highlight: true, type: "shop" },
+          { timeLabel: "晚間", name: "祇園夜景散步", subtitle: "祇園一帶", status: "待確認", note: "傍晚至夜間於祇園一帶散步", map: "Gion Shirakawa", type: "spot" }
+        ]
+      },
+      {
+        day: 4, date: "02/02", week: "Tue", weekZh: "週二", region: "京都篇",
+        subHeading: "清水寺・二三年坂・祇園",
+        title: "東山・清水寺區至祇園漫步",
+        pass: null,
+        warning: "清水寺 → 二年坂・三年坂 → 高台寺 → 八坂神社 ➔ 祇園",
+        stops: [
+          { timeLabel: "上午", name: "東山・清水寺區，清水寺 → 二年坂・三年坂", subtitle: "東山區", status: "待確認", note: "參拜清水寺並沿二年坂・三年坂老街散步", map: "Kiyomizu-dera", type: "spot" },
+          { timeLabel: "下午", name: "高台寺 → 八坂神社 ➔ 祇園", subtitle: "高台寺・八坂神社・祇園", status: "待確認", note: "走訪高台寺與八坂神社，延伸至祇園逛街散步", map: "Yasaka Shrine", type: "spot" }
+        ]
+      },
+      {
+        day: 5, date: "02/03", week: "Wed", weekZh: "週三", region: "京都篇",
+        subHeading: "銀閣寺・哲學之道・南禪寺",
+        title: "銀閣寺・哲學之道・南禪寺與順正晚餐",
+        pass: null,
+        warning: "晚餐已預約「南禪寺順正」",
+        stops: [
+          { timeLabel: "白天", name: "銀閣寺 → 哲學之道南段散步 → 平安神宮旁", subtitle: "左京區・哲學之道", status: "待確認", note: "參訪銀閣寺，沿哲學之道南段散步至平安神宮旁", map: "Ginkaku-ji", type: "spot" },
+          { timeLabel: "晚餐", name: "南禪寺（水路閣 → 三門 → 方丈） → 晚餐-預約「南禪寺順正」", subtitle: "南禪寺・順正", status: "已預約", note: "走訪南禪寺水路閣、三門與方丈，晚餐於南禪寺順正用餐", map: "Nanzenji Junsei", highlight: true, type: "food" }
+        ]
+      },
+      {
+        day: 6, date: "02/04", week: "Thu", weekZh: "週四", region: "宇治・伏見",
+        subHeading: "宇治抹茶・伏見稻荷",
+        title: "宇治抹茶巡禮・伏見稻荷大社",
+        pass: "關西廣域鐵路周遊5日券 Day 1",
+        warning: "關西廣域鐵路周遊5日券 Day 1",
+        stops: [
+          { timeLabel: "上午", name: "JR京都站 → JR宇治站 → 平等院/鳳凰堂 → 表參道→ 中村藤吉本店 /伊藤久右衛門", subtitle: "宇治平等院・表參道", status: "待確認", note: "搭 JR 至宇治，參觀平等院/鳳凰堂與表參道茶舖", map: "Byodoin Temple", guideId: "uji", highlight: true, type: "food" },
+          { timeLabel: "下午", name: "宇治川 →宇治神社→ 宇治上神社→ JR宇治站→JR稻荷站→伏見稻荷大社→JR稻荷站→回京都", subtitle: "宇治川・伏見稻荷大社", status: "待確認", note: "串連宇治神社、宇治上神社與伏見稻荷大社後返回京都", map: "Fushimi Inari Taisha", guideId: "uji", type: "spot" }
+        ]
+      },
+      {
+        day: 7, date: "02/05", week: "Fri", weekZh: "週五", region: "京都 → 大阪",
+        subHeading: "移師大阪梅田",
+        title: "京都古剎巡禮・移動至大阪梅田與海膽無菜單",
+        pass: "關西廣域鐵路周遊5日券 Day 2",
+        warning: "關西廣域鐵路周遊5日券 Day 2｜JR大阪站(下午4點左右到達)｜晚餐-預約モリタ雲丹五郎 大阪別邸",
+        stops: [
+          { timeLabel: "16:00", name: "西本願寺/東本願寺→京都塔→三十三間堂→JR京都站→ JR大阪站(下午4點左右到達) →大阪梅田附近入住", subtitle: "京都 → 大阪梅田", status: "已確認", note: "走訪京都景點後搭 JR 前往大阪站並入住梅田附近", map: "JR Osaka Station", type: "transport" },
+          { timeLabel: "晚餐", name: "晚餐-預約モリタ雲丹五郎 大阪別邸(海膽無菜單料理)", subtitle: "大阪・海膽無菜單料理", status: "已預約", note: "享用已預約的モリタ雲丹五郎 大阪別邸海膽無菜單料理", map: "Morita Unigoro Osaka Bettei", highlight: true, type: "food" }
+        ]
+      },
+      {
+        day: 8, date: "02/06", week: "Sat", weekZh: "週六", region: "兵庫姬路",
+        subHeading: "姬路城・好古園・書寫山",
+        title: "姬路城・好古園活水軒・書寫山圓教寺與姬路美食",
+        pass: "關西廣域鐵路周遊5日券 Day 3",
+        warning: "關西廣域鐵路周遊5日券 Day 3｜書寫山圓教寺視時間及體力安排",
+        stops: [
+          { timeLabel: "午間", name: "JR大阪站→山陽新幹線-姬路站→姬路城→好古園「活水軒」 午餐", subtitle: "姬路城・好古園活水軒", status: "待確認", note: "搭新幹線至姬路，參觀姬路城並於好古園「活水軒」享用午餐", map: "Himeji Castle", type: "food" },
+          { timeLabel: "下午", name: "搭乘公車前往書寫山圓教寺(視時間及體力)→姬路站周邊(姬路關東煮 / 神戶牛)→山陽新幹線-姬路站→JR大阪站", subtitle: "書寫山圓教寺・姬路站周邊", status: "待確認", note: "視體力與時間上山，於姬路站周邊品嚐姬路關東煮或神戶牛後返大阪", map: "Shoshazan Engyoji", type: "spot" }
+        ]
+      },
+      {
+        day: 9, date: "02/07", week: "Sun", weekZh: "週日", region: "岡山倉敷",
+        subHeading: "倉敷美觀・岡山後樂園",
+        title: "倉敷川觀光舟・岡山後樂園/岡山城與逛街美食",
+        pass: "關西廣域鐵路周遊5日券 Day 4",
+        warning: "關西廣域鐵路周遊5日券 Day 4｜倉敷川觀光舟建議提前預約或早起購票",
+        stops: [
+          { timeLabel: "上午", name: "JR大阪站→JR新大阪站→山陽新幹線-岡山站換乘JR山陽本線→JR倉敷站→【倉敷川觀光舟】", subtitle: "倉敷美觀地區", status: "待確認", note: "前往倉敷美觀地區搭乘【倉敷川觀光舟】", map: "Kurashiki Bikan Historical Quarter", guideId: "okayama", highlight: true, type: "spot" },
+          { timeLabel: "午後", name: "JR倉敷站→JR岡山站→JR岡山店東口前方的路面電車至城下站→岡山後樂園+岡山城", subtitle: "城下站・後樂園・岡山城", status: "待確認", note: "搭路面電車至城下站參觀岡山後樂園與岡山城", map: "Okayama Korakuen", guideId: "okayama", type: "spot" },
+          { timeLabel: "傍晚", name: "岡山站或城下周邊 →路面電車至岡山站前(岡山醬汁豬排丼/千屋牛&逛街(Sun Station Terrace/AEON/站前商店街)→JR岡山站→JR新大阪站→ JR大阪", subtitle: "岡山站前美食與逛街", status: "待確認", note: "品嚐岡山醬汁豬排丼或千屋牛，逛 Sun Station Terrace / AEON / 站前商店街後返大阪", map: "JR Okayama Station", guideId: "okayama", type: "shop" }
+        ]
+      },
+      {
+        day: 10, date: "02/08", week: "Mon", weekZh: "週一", region: "奈良篇",
+        subHeading: "奈良散步・AONIYOSHI",
+        title: "奈良散步・老街美食與 AONIYOSHI 觀光列車",
+        pass: null,
+        warning: "搭乘 AONIYOSHI 觀光列車(週四停駛) 近鐵奈良站 17:36 至 大阪難波站 18:16",
+        stops: [
+          { timeLabel: "白天", name: "JR大阪 ➔ 近鐵奈良站 ➔ 中谷堂(現打草餅)＆興福寺/猿澤池 ➔ 奈良公園 ➔ 東大寺（大佛殿 ＆ 二月堂）<可搭乘奈良的循環公車，或從二月堂穿過森林小徑步行約 15-20分鐘)> ➔ 春日大社", subtitle: "奈良公園・東大寺・春日大社", status: "待確認", note: "走訪興福寺、猿澤池、奈良公園、東大寺與春日大社（可搭循環公車或走森林小徑約 15–20 分鐘）", map: "Todai-ji Temple", guideId: "nara", type: "spot" },
+          { timeLabel: "午茶", name: "奈良町老街（午餐/下午茶/平宗柿葉壽司/志津香釜飯/面闘庵-巾着烏龍麵）＆ 近鐵奈良站B1大佛布丁", subtitle: "奈良町老街・大佛布丁", status: "待確認", note: "於奈良町老街用餐或下午茶，並可留意近鐵奈良站 B1 大佛布丁", map: "Naramachi", guideId: "nara", type: "food" },
+          { timeLabel: "17:36", name: "搭乘AONIYOSHI 觀光列車(週四停駛) 近鐵奈良站17:36至大阪難波站18:16➔返回JR大阪站", subtitle: "近鐵奈良 17:36 → 大阪難波 18:16", status: "已確認", note: "近鐵奈良站 17:36 發車 → 大阪難波站 18:16 抵達，再返回 JR 大阪站", map: "Osaka-Namba Station", guideId: "nara", highlight: true, type: "transport" }
+        ]
+      },
+      {
+        day: 11, date: "02/09", week: "Tue", weekZh: "週二", region: "神戶三田",
+        subHeading: "神戶三田 Outlets",
+        title: "神戶三田 Premium Outlets 購物日",
+        pass: null,
+        warning: "搭乘神姬巴士（Shinki Bus）往返大阪 Herbis OSAKA 站與神戶三田 Outlets 站",
+        stops: [
+          { timeLabel: "全日", name: "神姬巴士（Shinki Bus）大阪Herbis OSAKA站-神戶三田Outlets站➔神戶三田 Premium Outlets➔ 返回大阪Herbis OSAKA站", subtitle: "Herbis OSAKA ↔ 神戶三田", status: "待確認", note: "搭神姬巴士往返神戶三田 Premium Outlets 逛街購物", map: "Kobe-Sanda Premium Outlets", type: "shop" }
+        ]
+      },
+      {
+        day: 12, date: "02/10", week: "Wed", weekZh: "週三", region: "大阪篇",
+        subHeading: "勝尾寺・住吉・HARUKAS",
+        title: "勝尾寺・住吉大社兔茶屋・四天王寺與阿倍野夜景",
+        pass: null,
+        warning: "阿倍野 HARUKAS 可於 KKday、Klook 平台預訂門票",
+        stops: [
+          { timeLabel: "上午", name: "大阪站→勝尾寺➔天王寺(天王寺站前搭乘阪堺電車上町線)➔ 住吉大社(住吉公園內兔茶屋套餐-烤糰子/茶/蕨餅)", subtitle: "勝尾寺・住吉大社・兔茶屋", status: "待確認", note: "前往勝尾寺，再搭阪堺電車上町線至住吉大社與住吉公園內兔茶屋品嚐套餐", map: "Sumiyoshi Taisha", type: "food" },
+          { timeLabel: "傍晚", name: "四天王寺(視體力及時間) ➔ 阿倍野 HARUKAS(KKday、Klook 平台預定) 看夕陽夜景 ➔ 返回大阪站", subtitle: "四天王寺・阿倍野 HARUKAS", status: "待確認", note: "視體力與時間走訪四天王寺，傍晚至阿倍野 HARUKAS 看夕陽與夜景後返回大阪站", map: "Abeno Harukas", highlight: true, type: "spot" }
+        ]
+      },
+      {
+        day: 13, date: "02/11", week: "Thu", weekZh: "週四", region: "堺市・新世界",
+        subHeading: "建國紀念日・大鳥・新世界",
+        title: "日本建國紀念日・大鳥大社與新世界/通天閣",
+        pass: null,
+        warning: "本日為日本建國紀念日（國定假日）",
+        stops: [
+          { timeLabel: "上午", name: "大阪站 ➔ 大鳥大社（堺市）", subtitle: "堺市・大鳥大社", status: "待確認", note: "前往堺市參拜大鳥大社", map: "Otori Taisha Shrine Sakai", type: "spot" },
+          { timeLabel: "下午", name: "新世界 / 通天閣➔ 返回大阪站", subtitle: "新世界・通天閣", status: "待確認", note: "逛新世界與通天閣周邊後返回大阪站", map: "Tsutenkaku", type: "food" }
+        ]
+      },
+      {
+        day: 14, date: "02/12", week: "Fri", weekZh: "週五", region: "大阪篇",
+        subHeading: "黑門市場・心齋橋",
+        title: "日本橋・黑門市場美食與心齋橋晚餐",
+        pass: null,
+        warning: "黑門市場建議白天前往逛吃；心齋橋晚餐可留意預約檸檬的牛舌或焼肉㐂舌-法善寺",
+        stops: [
+          { timeLabel: "白天", name: "大阪站→日本橋 →黑門市場美食", subtitle: "日本橋・黑門市場", status: "待確認", note: "經日本橋前往黑門市場品嚐海鮮、烤物、豆漿與點心", map: "Kuromon Ichiba Market", guideId: "kuromon", highlight: true, type: "food" },
+          { timeLabel: "晚餐", name: "心齋橋 (預約:檸檬的牛舌或焼肉㐂舌-法善寺)→ 返回大阪站", subtitle: "心齋橋・法善寺", status: "待確認", note: "逛心齋橋並享用晚餐後返回大阪站", map: "Shinsaibashi", type: "food" }
+        ]
+      },
+      {
+        day: 15, date: "02/13", week: "Sat", weekZh: "週六", region: "大阪文青散步",
+        subHeading: "中之島・天滿・中崎町",
+        title: "中之島・大阪天滿宮・天神橋筋商店街與中崎町",
+        pass: null,
+        warning: "串連中之島公園玫瑰園、河畔餐飲、天滿宮/天滿市場/天神橋筋商店街與中崎町",
+        stops: [
+          { timeLabel: "午間", name: "大阪站 →中之島公園玫瑰園→在中之島河畔 享用午餐&咖啡", subtitle: "中之島公園・河畔", status: "待確認", note: "於中之島公園玫瑰園與河畔享用午餐與咖啡", map: "Nakanoshima Park", type: "food" },
+          { timeLabel: "下午", name: "大阪天滿宮→天滿市場→天神橋筋商店街→中崎町→ 返回大阪站", subtitle: "天滿宮・天神橋筋・中崎町", status: "待確認", note: "參拜大阪天滿宮，逛天滿市場、天神橋筋商店街與中崎町後返回大阪站", map: "Tenjinbashisuji Shopping Street", guideId: "tenjinbashi", highlight: true, type: "shop" }
+        ]
+      },
+      {
+        day: 16, date: "02/14", week: "Sun", weekZh: "週日", region: "賦歸日",
+        subHeading: "梅田・HARBS・返台",
+        title: "梅田逛街・HARBS 下午茶與搭機返台",
+        pass: null,
+        warning: "CI173 19:00 大阪關西機場 T1 - 21:25 桃園機場 T2｜大阪梅田（阪急三番街）搭乘利木津巴士",
+        stops: [
+          { timeLabel: "午茶", name: "梅田逛街/HARBS下午茶", subtitle: "梅田・HARBS", status: "待確認", note: "於梅田逛街採買並享用 HARBS 下午茶", map: "HARBS Daimaru Umeda", type: "food" },
+          { timeLabel: "19:00", name: "關西機場(大阪梅田（阪急三番街）搭乘利木津巴士) → CI173 返台", subtitle: "阪急三番街 → KIX 關西", status: "已確認", note: "自大阪梅田（阪急三番街）搭乘利木津巴士前往關西機場 T1 搭乘 CI173 返台", map: "Hankyu Sanban Gai Highway Bus Terminal", highlight: true, type: "flight" }
+        ]
+      }
+    ];
+
+    const guideData = [
+      {
+        id: "uji",
+        category: "kyoto",
+        tag: "京都・宇治 (01/30 / 02/04)",
+        title: "宇治：平等院、抹茶名店與宇治川神社巡禮",
+        subtitle: "JR宇治站 → 平等院/鳳凰堂 → 表參道 → 中村藤吉本店/伊藤久右衛門 → 宇治神社・宇治上神社",
+        mapQuery: "Byodoin Temple Uji Kyoto",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=135.7980%2C34.8840%2C135.8160%2C34.8960&layer=mapnik&marker=34.8893%2C135.8076",
+        osmLabel: "宇治平等院・表參道與宇治川周邊地圖",
+        food: [
+          "中村藤吉本店 / 伊藤久右衛門：抹茶聖代、抹茶蕎麥麵與抹茶甜點。",
+          "HO HO HOJICHA（京都站店／宇治周邊）：焙茶飲品、焙茶蜂蜜蛋糕與焙茶布朗尼。"
+        ],
+        souvenir: [
+          "丸久小山園 / 一保堂 / 中村藤吉 / 伊藤久右衛門：抹茶粉、焙茶粉、抹茶夾心餅與茶葉罐。"
+        ],
+        content: "宇治是抹茶核心產地，搭乘 JR 奈良線前往相當順暢，可將平等院、表參道茶舖與宇治神社／宇治上神社串成半日～一日慢遊。",
+        trivia: "💡 採買提醒：JR京都伊勢丹店丸久小山園可留意 3 日前官網預約，茶粉開封後建議冷藏保存。"
+      },
+      {
+        id: "nara",
+        category: "osaka",
+        tag: "奈良・AONIYOSHI (02/08)",
+        title: "奈良：東大寺・春日大社・奈良町美食與觀光列車",
+        subtitle: "近鐵奈良站 → 中谷堂/興福寺/猿澤池 → 奈良公園/東大寺/春日大社 → 奈良町 → AONIYOSHI（17:36 發車）",
+        mapQuery: "Todai-ji Temple Nara",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=135.8250%2C34.6750%2C135.8520%2C34.6930&layer=mapnik&marker=34.6889%2C135.8398",
+        osmLabel: "奈良公園・東大寺・春日大社與奈良町地圖",
+        food: [
+          "中谷堂：現搗艾草草餅；奈良町老街可選平宗柿葉壽司、志津香釜飯或面闘庵巾着烏龍麵。"
+        ],
+        souvenir: [
+          "近鐵奈良站 B1 大佛布丁、柿葉壽司與奈良在地名產。"
+        ],
+        content: "從二月堂往春日大社方向可搭循環公車或走森林小徑步行約 15–20 分鐘；傍晚於近鐵奈良站搭乘 17:36 發車的 AONIYOSHI 觀光列車前往大阪難波站（18:16 到達）。",
+        trivia: "💡 乘車提醒：AONIYOSHI 週四停駛，需事前預約特急券＋特別車輛券，進站刷 IC 卡支付普通乘車券。"
+      },
+      {
+        id: "nijo",
+        category: "kyoto",
+        tag: "京都・中京區 (02/01)",
+        title: "二條城：二之丸御殿、庭園與參訪動線指南",
+        subtitle: "東大手門 → 唐門 → 二之丸御殿 → 二之丸庭園 → 本丸庭園 → 清流園",
+        mapQuery: "Nijo Castle Kyoto",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=135.7415%2C35.0095%2C135.7545%2C35.0190&layer=mapnik&marker=35.0142%2C135.7482",
+        osmLabel: "元離宮二條城周邊地圖",
+        food: [
+          "周邊搭配：上午可安排預約京都朝食與御金神社，午後銜接京都御苑/京都御所、鴨川與錦市場。"
+        ],
+        souvenir: [
+          "二條城紀念品與御朱印：可於城內指定處選購，並順路銜接河原町／茶舖採買。"
+        ],
+        content: "二條城以二之丸御殿建築與庭園景觀聞名，建議預留充足參觀時間，並留意各御殿參觀受理與預約規定。",
+        trivia: "💡 動線提醒：城內步行距離較長，穿著好走的鞋款會更輕鬆。"
+      },
+      {
+        id: "nishiki",
+        category: "kyoto",
+        tag: "京都・中京區 (02/01)",
+        title: "錦市場：京味小吃、河原町串連與採買重點",
+        subtitle: "錦小路通商店街 → 河原町商圈 → 茶舖／伴手禮採買 → 祇園夜景",
+        mapQuery: "Nishiki Market Kyoto",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=135.7580%2C35.0020%2C135.7685%2C35.0075&layer=mapnik&marker=35.0050%2C135.7634",
+        osmLabel: "錦市場與四條河原町周邊地圖",
+        food: [
+          "三木雞卵：高湯玉子燒；魚力：現炸鱧魚串與照燒鱧魚；錦平野：天婦羅與煮物；豆乳甜甜圈與抹茶／焙茶點心。"
+        ],
+        souvenir: [
+          "京七味粉、漬物、茶點與河原町／SOU・SOU 一帶生活雜貨。"
+        ],
+        content: "錦市場聚集眾多京都傳統食材與小吃，逛完後可步行前往河原町與茶舖採買，傍晚再延伸至祇園散步。",
+        trivia: "💡 逛街提醒：市場通道較窄，建議於店家指定區域用餐，留意人潮動線。"
+      },
+      {
+        id: "kuromon",
+        category: "osaka",
+        tag: "大阪・日本橋 (02/12)",
+        title: "黑門市場：海鮮烤物、豆漿點心與心齋橋晚餐動線",
+        subtitle: "日本橋站北側 — 千日前通南側｜建議白天前往逛吃",
+        mapQuery: "Kuromon Ichiba Market Osaka",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=135.5025%2C34.6630%2C135.5095%2C34.6685&layer=mapnik&marker=34.6656%2C135.5060",
+        osmLabel: "黑門市場（日本橋 — 千日前通）周邊地圖",
+        food: [
+          "まぐろや黒銀 / 黑門三平 / 深廣商店：鮪魚握壽司、生魚片與海鮮丼。",
+          "魚福 / 西川鮮魚店：炭火烤扇貝、現剖海膽與生蠔；另有豆漿、關東煮與草莓大福。"
+        ],
+        souvenir: [
+          "黒門中川超市與周邊藥妝／零食店：可挑選水果、點心或隨手零食（注意攜帶與退稅規定）。"
+        ],
+        content: "黑門市場多數攤商下午陸續收攤，建議白天前往；吃完市場小吃後可逛心齋橋，晚餐可留意預約檸檬的牛舌或焼肉㐂舌-法善寺。",
+        trivia: "💡 時間提醒：想吃現切海鮮與烤物建議早一點前往，避免太晚抵達攤位收攤。"
+      },
+      {
+        id: "tenjinbashi",
+        category: "osaka",
+        tag: "大阪・北區 (02/13)",
+        title: "天神橋筋商店街：天滿宮・天滿市場與中崎町散步",
+        subtitle: "中之島公園玫瑰園/河畔午餐 → 大阪天滿宮/天滿市場 → 天神橋筋商店街 → 中崎町",
+        mapQuery: "Tenjinbashisuji Shopping Street Osaka",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=135.5050%2C34.6940%2C135.5180%2C34.7120&layer=mapnik&marker=34.7055%2C135.5112",
+        osmLabel: "大阪天滿宮・天神橋筋商店街與中崎町地圖",
+        food: [
+          "天神橋筋與天滿周邊：中村屋可樂餅、春駒壽司、魚伊鰻魚飯、章魚燒與糰子；中崎町則有咖啡廳與甜點小店。"
+        ],
+        souvenir: [
+          "商店街雜貨、日式點心與中崎町手作／古物小店選物。"
+        ],
+        content: "白天先在中之島公園玫瑰園與河畔享用午餐及咖啡，再接續大阪天滿宮、天滿市場、天神橋筋商店街與中崎町老屋街區。",
+        trivia: "💡 散步提醒：中崎町巷弄小店多，營業時間與公休日各異，適合彈性散步探索。"
+      },
+      {
+        id: "okayama",
+        category: "okayama",
+        tag: "岡山・倉敷 (02/07)",
+        title: "岡山及倉敷：倉敷川觀光舟、後樂園/岡山城與逛街美食",
+        subtitle: "山陽新幹線至岡山轉 JR 山陽本線至倉敷 → 倉敷川觀光舟 → 岡山後樂園+岡山城 → 岡山站前逛街",
+        mapQuery: "Kurashiki Bikan Historical Quarter",
+        osmUrl: "https://www.openstreetmap.org/export/embed.html?bbox=133.7650%2C34.5900%2C133.7820%2C34.6020&layer=mapnik&marker=34.5956%2C133.7722",
+        osmLabel: "倉敷美觀地區與倉敷川周邊地圖",
+        food: [
+          "岡山／倉敷美食：岡山醬汁豬排丼、千屋牛料理與在地甜點。"
+        ],
+        souvenir: [
+          "岡山白桃／瀨戶內檸檬甜點、吉備糰子與在地名產；返程可於 Sun Station Terrace / AEON / 站前商店街逛街。"
+        ],
+        content: "持關西廣域鐵路周遊 5 日券搭乘山陽新幹線往返岡山並轉乘 JR 山陽本線至倉敷，串聯倉敷川觀光舟、岡山後樂園、岡山城與站前逛街。",
+        trivia: "💡 預約提醒：倉敷川觀光舟相當熱門，建議提前至官網預約或當天一早前往購票。"
+      }
+    ];
+
+    const defaultPrepGroups = [
+      {
+        group: "證件、預約與票券",
+        items: [
+          { id: "p1", text: "護照（效期確認）與 Visit Japan Web 入境資料填寫", checked: false },
+          { id: "p2", text: "關西廣域鐵路周遊 5 日券（02/04–02/08 區間安排）", checked: false },
+          { id: "p3", text: "AONIYOSHI 觀光列車預約（02/08 17:36 近鐵奈良 → 大阪難波）", checked: false },
+          { id: "p4", text: "倉敷川觀光舟、01/31 琵琶湖密西根號、阿倍野 HARUKAS 門票預約", checked: false },
+          { id: "p5", text: "餐廳與茶鋪預約：檸檬的牛舌、壽喜燒、南禪寺順正、モリタ雲丹五郎、JR京都伊勢丹丸久小山園（3日前）", checked: false }
+        ]
+      },
+      {
+        group: "現金、支付與網路",
+        items: [
+          { id: "p6", text: "現金：台幣 & 日幣 + JCB 信用卡", checked: false },
+          { id: "p7", text: "交通 IC 卡（確認餘額並備妥儲值）", checked: false },
+          { id: "p8", text: "網路：eSIM 卡（出發前確認開通方式）", checked: false },
+          { id: "p9", text: "投保旅平不便險", checked: false }
+        ]
+      },
+      {
+        group: "冬日衣物與隨身小物",
+        items: [
+          { id: "p10", text: "防風保暖外套、毛衣、圍巾、手套與好走鞋款", checked: false },
+          { id: "p11", text: "行動電源、充電線與轉接頭", checked: false }
+        ]
+      },
+      {
+        group: "其他",
+        items: []
+      }
+    ];
+
+    function loadItinerary() {
+      const saved = localStorage.getItem('kansai2027_itinerary');
+      if (!saved) return JSON.parse(JSON.stringify(defaultItineraryData));
+      try {
+        const parsed = JSON.parse(saved);
+        return Array.isArray(parsed) && parsed.length === 16 ? parsed : JSON.parse(JSON.stringify(defaultItineraryData));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultItineraryData));
+      }
+    }
+
+    function saveItinerary() {
+      localStorage.setItem('kansai2027_itinerary', JSON.stringify(itineraryData));
+    }
+
+    let itineraryData = loadItinerary();
+    let currentDay = 1;
+    let expandedStops = {};
+    let isEditingDayMeta = false;
+    let isAddingStop = false;
+    let editingStopIdx = null;
+
+    let lastPlanDayForGuide = null;
+    let currentCalc = "";
+    let selectedPhotoBase64 = "";
+    let expenses = JSON.parse(localStorage.getItem('kansai2027_expenses')) || [];
+    let savedRate = localStorage.getItem('kansai2027_rate') || "0.215";
+
+    function loadPrepGroups() {
+      const saved = localStorage.getItem('kansai2027_prep');
+      let groups = defaultPrepGroups.map(g => ({ group: g.group, items: [...g.items] }));
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            groups = parsed;
+            if (!groups.some(g => g.group === "其他")) {
+              groups.push({ group: "其他", items: [] });
+            }
+          }
+        } catch (e) {}
+      }
+      return groups;
+    }
+
+    let prepGroups = loadPrepGroups();
+    let editingPrepId = null;
+
+    document.getElementById('exchangeRate').value = savedRate;
+
+    renderDaySelector();
+    renderDayContent(1);
+    renderOverviewPage();
+    renderGuide('all', null);
+    renderPrepChecklist();
+    renderExpenses();
+
+    function toggleTopPanel(type) {
+      const flight = document.getElementById('flightModal');
+      const weather = document.getElementById('weatherModal');
+      if (type === 'flight') {
+        weather.classList.add('hidden');
+        flight.classList.toggle('hidden');
+      } else {
+        flight.classList.add('hidden');
+        weather.classList.toggle('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      ['overview', 'plan', 'guide', 'prep', 'wallet'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.classList.remove('text-matcha', 'font-bold');
+        navBtn.classList.add('text-gray-400', 'font-medium');
+        navBtn.querySelector('div').classList.remove('bg-matchaLight');
+      });
+
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      const activeNav = document.getElementById(`nav-${tabName}`);
+      activeNav.classList.remove('text-gray-400', 'font-medium');
+      activeNav.classList.add('text-matcha', 'font-bold');
+      activeNav.querySelector('div').classList.add('bg-matchaLight');
+
+      if (tabName === 'overview') {
+        renderOverviewPage();
+      }
+      if (tabName === 'plan') {
+        lastPlanDayForGuide = null;
+        document.getElementById('guideReturnBar').classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToGuide(guideId, fromDay) {
+      const target = guideData.find(g => g.id === guideId);
+      if (!target) return;
+
+      lastPlanDayForGuide = fromDay;
+      const returnBar = document.getElementById('guideReturnBar');
+      const dayInfo = itineraryData.find(d => d.day === fromDay);
+      document.getElementById('guideReturnText').textContent =
+        `來自 Day ${fromDay}（${dayInfo ? dayInfo.date : ''}）：${target.title.split('：')[0]}`;
+      returnBar.classList.remove('hidden');
+
+      ['overview', 'plan', 'guide', 'prep', 'wallet'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.add('hidden');
+        const navBtn = document.getElementById(`nav-${t}`);
+        navBtn.classList.remove('text-matcha', 'font-bold');
+        navBtn.classList.add('text-gray-400', 'font-medium');
+        navBtn.querySelector('div').classList.remove('bg-matchaLight');
+      });
+      document.getElementById('tab-guide').classList.remove('hidden');
+      const activeNav = document.getElementById('nav-guide');
+      activeNav.classList.remove('text-gray-400', 'font-medium');
+      activeNav.classList.add('text-matcha', 'font-bold');
+      activeNav.querySelector('div').classList.add('bg-matchaLight');
+
+      setActiveGuidePill('all');
+      renderGuide('all', guideId);
+
+      setTimeout(() => {
+        const card = document.getElementById(`guide-card-${guideId}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 80);
+    }
+
+    function returnToPlanDay() {
+      const targetDay = lastPlanDayForGuide || currentDay;
+      switchTab('plan');
+      selectDay(targetDay);
+    }
+
+    function renderOverviewPage() {
+      document.getElementById('overviewCardsContainer').innerHTML = itineraryData.map(d => `
+        <div class="w-full sketch-card p-3.5 space-y-2.5 ${d.day === currentDay ? 'border-matcha' : ''}">
+          <div class="flex items-center justify-between border-b border-sand pb-2 gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-1 rounded-lg bg-[#F6D365] border border-indigoInk text-xs font-bold text-indigoInk flex-shrink-0">
+                DAY ${String(d.day).padStart(2, '0')}
+              </span>
+              <div class="min-w-0">
+                <div class="font-bold text-sm text-indigoInk">${d.date} <span class="text-xs font-normal text-gray-500">${d.weekZh || d.week}</span></div>
+                <div class="text-xs text-gray-500 truncate">${d.subHeading || d.title}</div>
+              </div>
+            </div>
+            <button type="button" onclick="switchTab('plan'); selectDay(${d.day});" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-matchaLight text-matcha flex-shrink-0">
+              看當日
+            </button>
+          </div>
+          <div class="space-y-1.5">
+            ${d.stops.map(s => `
+              <div class="flex items-start gap-2 text-xs">
+                <span class="font-mono text-[11px] text-gray-400 w-10 flex-shrink-0 pt-0.5">${s.timeLabel || '—'}</span>
+                <span class="text-indigoInk font-medium leading-snug">${s.name}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderDaySelector() {
+      const container = document.getElementById('daySelector');
+      container.innerHTML = itineraryData.map(item => {
+        const isActive = item.day === currentDay;
+        const dotsCount = Math.min(item.stops.length, 6);
+        const dotsHtml = Array.from({ length: dotsCount }).map(() =>
+          `<span class="w-1.5 h-1.5 rounded-full ${isActive ? 'bg-indigoInk' : 'bg-gray-500'}"></span>`
+        ).join('');
+
+        return `
+          <button type="button" onclick="selectDay(${item.day})" id="day-btn-${item.day}"
+            class="flex-shrink-0 w-[68px] py-2 px-1.5 rounded-2xl border-2 transition-all flex flex-col items-center justify-center
+            ${isActive ? 'bg-[#F6D365] border-indigoInk shadow-[2px_2px_0px_#3D405B]' : 'bg-cream border-sand text-indigoInk'}">
+            <span class="text-[10px] font-bold tracking-wider text-gray-600">DAY ${String(item.day).padStart(2, '0')}</span>
+            <span class="text-sm font-bold leading-tight text-indigoInk my-0.5">${item.date}</span>
+            <div class="flex items-center justify-center gap-0.5 mt-0.5">${dotsHtml}</div>
+          </button>
+        `;
+      }).join('');
+
+      syncDaySlider(currentDay);
+    }
+
+    function syncDaySlider(day) {
+      const slider = document.getElementById('daySlider');
+      const label = document.getElementById('daySliderLabel');
+      const dayObj = itineraryData.find(d => d.day === Number(day));
+      if (slider) slider.value = day;
+      if (label && dayObj) {
+        label.textContent = `DAY ${String(dayObj.day).padStart(2, '0')}・${dayObj.date} (${dayObj.weekZh || dayObj.week})`;
+      }
+    }
+
+    function onDaySliderChange(val) {
+      const day = Number(val);
+      if (day >= 1 && day <= itineraryData.length && day !== currentDay) {
+        currentDay = day;
+        isEditingDayMeta = false;
+        isAddingStop = false;
+        editingStopIdx = null;
+        renderDaySelector();
+        renderDayContent(day);
+        const btn = document.getElementById(`day-btn-${day}`);
+        if (btn) btn.scrollIntoView({ behavior: 'auto', inline: 'center', block: 'nearest' });
+      }
+    }
+
+    function toggleExpandAllStops() {
+      const dayObj = itineraryData.find(d => d.day === currentDay);
+      if (!dayObj) return;
+      const allExpanded = dayObj.stops.every((_, idx) => Boolean(expandedStops[`${currentDay}_${idx}`]));
+      dayObj.stops.forEach((_, idx) => {
+        expandedStops[`${currentDay}_${idx}`] = !allExpanded;
+      });
+      document.getElementById('expandAllBtn').textContent = !allExpanded ? '全部收合' : '全部展開';
+      renderDayContent(currentDay);
+    }
+
+    function toggleSingleStopExpand(idx) {
+      const key = `${currentDay}_${idx}`;
+      expandedStops[key] = !expandedStops[key];
+      renderDayContent(currentDay);
+    }
+
+    function changeDay(delta) {
+      const targetDay = currentDay + delta;
+      if (targetDay >= 1 && targetDay <= itineraryData.length) {
+        selectDay(targetDay);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function selectDay(day) {
+      currentDay = day;
+      isEditingDayMeta = false;
+      isAddingStop = false;
+      editingStopIdx = null;
+      renderDaySelector();
+      renderDayContent(day);
+      const btn = document.getElementById(`day-btn-${day}`);
+      if (btn) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    let touchStartX = 0;
+    const planMain = document.getElementById('tab-plan');
+    planMain.addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    planMain.addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 65) {
+        if (diff > 0) changeDay(1);
+        else changeDay(-1);
+      }
+    }, { passive: true });
+
+    function toggleEditDayMeta() {
+      isEditingDayMeta = !isEditingDayMeta;
+      renderDayContent(currentDay);
+    }
+
+    function saveDayMeta() {
+      const idx = itineraryData.findIndex(d => d.day === currentDay);
+      if (idx === -1) return;
+      const subVal = document.getElementById('editDaySubHeading').value.trim();
+      const titleVal = document.getElementById('editDayTitle').value.trim();
+      const regionVal = document.getElementById('editDayRegion').value.trim();
+      const passVal = document.getElementById('editDayPass').value.trim();
+      const warnVal = document.getElementById('editDayWarning').value.trim();
+
+      if (subVal) itineraryData[idx].subHeading = subVal;
+      if (titleVal) itineraryData[idx].title = titleVal;
+      if (regionVal) itineraryData[idx].region = regionVal;
+      itineraryData[idx].pass = passVal || null;
+      itineraryData[idx].warning = warnVal || null;
+
+      if (itineraryData[idx].plansAB && document.getElementById('editPlanA')) {
+        itineraryData[idx].plansAB[0].title = document.getElementById('editPlanA').value.trim() || itineraryData[idx].plansAB[0].title;
+        itineraryData[idx].plansAB[0].desc = document.getElementById('editPlanADesc').value.trim() || itineraryData[idx].plansAB[0].desc;
+        itineraryData[idx].plansAB[1].title = document.getElementById('editPlanB').value.trim() || itineraryData[idx].plansAB[1].title;
+        itineraryData[idx].plansAB[1].desc = document.getElementById('editPlanBDesc').value.trim() || itineraryData[idx].plansAB[1].desc;
+      }
+
+      isEditingDayMeta = false;
+      saveItinerary();
+      renderDaySelector();
+      renderDayContent(currentDay);
+    }
+
+    function resetCurrentDayDefault() {
+      if (!confirm(`確定要將 Day ${currentDay} 還原為原始預設行程嗎？`)) return;
+      const def = defaultItineraryData.find(d => d.day === currentDay);
+      const idx = itineraryData.findIndex(d => d.day === currentDay);
+      if (def && idx !== -1) {
+        itineraryData[idx] = JSON.parse(JSON.stringify(def));
+        isEditingDayMeta = false;
+        isAddingStop = false;
+        editingStopIdx = null;
+        saveItinerary();
+        renderDaySelector();
+        renderDayContent(currentDay);
+      }
+    }
+
+    function openAddStopForm() {
+      isAddingStop = true;
+      editingStopIdx = null;
+      renderDayContent(currentDay);
+      setTimeout(() => {
+        const el = document.getElementById('stopNameInput');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function startEditStop(stopIdx) {
+      editingStopIdx = stopIdx;
+      isAddingStop = false;
+      renderDayContent(currentDay);
+    }
+
+    function cancelStopForm() {
+      isAddingStop = false;
+      editingStopIdx = null;
+      renderDayContent(currentDay);
+    }
+
+    function saveStopForm() {
+      const dayObj = itineraryData.find(d => d.day === currentDay);
+      if (!dayObj) return;
+      const name = document.getElementById('stopNameInput').value.trim();
+      const subtitle = document.getElementById('stopSubtitleInput').value.trim();
+      const timeLabel = document.getElementById('stopTimeInput').value.trim();
+      const note = document.getElementById('stopNoteInput').value.trim();
+      const map = document.getElementById('stopMapInput').value.trim();
+      const type = document.getElementById('stopTypeInput').value;
+      const guideId = document.getElementById('stopGuideInput').value;
+      const highlight = document.getElementById('stopHighlightInput').checked;
+
+      if (!name) {
+        alert("請輸入行程或景點名稱！");
+        return;
+      }
+
+      const stopObj = {
+        name,
+        subtitle: subtitle || dayObj.region,
+        timeLabel: timeLabel || "未定",
+        status: highlight ? "已預約" : "待確認",
+        note: note || "自行新增／更新之行程備註",
+        map: map || name,
+        type,
+        guideId: guideId || undefined,
+        highlight
+      };
+
+      if (editingStopIdx !== null && dayObj.stops[editingStopIdx]) {
+        dayObj.stops[editingStopIdx] = stopObj;
+      } else {
+        dayObj.stops.push(stopObj);
+      }
+
+      isAddingStop = false;
+      editingStopIdx = null;
+      saveItinerary();
+      renderDaySelector();
+      renderDayContent(currentDay);
+    }
+
+    function deleteStop(stopIdx) {
+      const dayObj = itineraryData.find(d => d.day === currentDay);
+      if (!dayObj) return;
+      if (!confirm("確定要刪除此行程站點嗎？")) return;
+      dayObj.stops.splice(stopIdx, 1);
+      if (editingStopIdx === stopIdx) editingStopIdx = null;
+      saveItinerary();
+      renderDaySelector();
+      renderDayContent(currentDay);
+    }
+
+    function renderStopFormHtml(initialStop = {}) {
+      return `
+        <div class="sketch-card p-4 bg-goldLight/40 border-gold space-y-2.5">
+          <div class="text-sm font-bold text-indigoInk flex items-center justify-between">
+            <span><i class="fa-solid fa-pen-to-square text-matcha mr-1"></i>${editingStopIdx !== null ? '修改行程站點' : '新增行程站點'}</span>
+            <button type="button" onclick="cancelStopForm()" class="text-xs text-gray-500 underline">取消</button>
+          </div>
+          <input type="text" id="stopNameInput" value="${(initialStop.name || '').replace(/"/g, '&quot;')}" placeholder="景點／行程名稱（必填）"
+            class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-matcha" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="stopTimeInput" value="${(initialStop.timeLabel || '').replace(/"/g, '&quot;')}" placeholder="時間（如 09:00 或 未定）"
+              class="bg-cream border border-sand rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-matcha" />
+            <input type="text" id="stopSubtitleInput" value="${(initialStop.subtitle || '').replace(/"/g, '&quot;')}" placeholder="副標／地點簡稱"
+              class="bg-cream border border-sand rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-matcha" />
+          </div>
+          <textarea id="stopNoteInput" rows="2" placeholder="備註說明、交通或預約提醒..."
+            class="w-full bg-cream border border-sand rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-matcha">${initialStop.note || ''}</textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="stopMapInput" value="${(initialStop.map || '').replace(/"/g, '&quot;')}" placeholder="地圖搜尋關鍵字"
+              class="bg-cream border border-sand rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-matcha" />
+            <select id="stopTypeInput" class="bg-cream border border-sand rounded-xl px-2.5 py-1.5 text-xs font-bold text-indigoInk">
+              <option value="spot" ${initialStop.type === 'spot' ? 'selected' : ''}>景點／參拜</option>
+              <option value="food" ${initialStop.type === 'food' ? 'selected' : ''}>美食／餐廳</option>
+              <option value="shop" ${initialStop.type === 'shop' ? 'selected' : ''}>購物／採買</option>
+              <option value="transport" ${initialStop.type === 'transport' ? 'selected' : ''}>交通移動</option>
+              <option value="flight" ${initialStop.type === 'flight' ? 'selected' : ''}>機場／航班</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <select id="stopGuideInput" class="flex-1 bg-cream border border-sand rounded-xl px-2.5 py-1.5 font-bold text-indigoInk">
+              <option value="" ${!initialStop.guideId ? 'selected' : ''}>不連結 GUIDE 指南</option>
+              <option value="uji" ${initialStop.guideId === 'uji' ? 'selected' : ''}>跳轉：宇治指南</option>
+              <option value="nara" ${initialStop.guideId === 'nara' ? 'selected' : ''}>跳轉：奈良指南</option>
+              <option value="nijo" ${initialStop.guideId === 'nijo' ? 'selected' : ''}>跳轉：二條城指南</option>
+              <option value="nishiki" ${initialStop.guideId === 'nishiki' ? 'selected' : ''}>跳轉：錦市場指南</option>
+              <option value="kuromon" ${initialStop.guideId === 'kuromon' ? 'selected' : ''}>跳轉：黑門市場指南</option>
+              <option value="tenjinbashi" ${initialStop.guideId === 'tenjinbashi' ? 'selected' : ''}>跳轉：天神橋筋指南</option>
+              <option value="okayama" ${initialStop.guideId === 'okayama' ? 'selected' : ''}>跳轉：岡山及倉敷指南</option>
+            </select>
+            <label class="flex items-center gap-1 font-bold text-indigoInk cursor-pointer">
+              <input type="checkbox" id="stopHighlightInput" ${initialStop.highlight ? 'checked' : ''} class="accent-terracotta" />
+              重點標示
+            </label>
+          </div>
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="cancelStopForm()" class="px-3 py-1.5 rounded-xl border border-sand bg-cream text-xs font-bold text-gray-600">取消</button>
+            <button type="button" onclick="saveStopForm()" class="sketch-btn bg-matcha text-white px-4 py-1.5 text-xs font-bold">儲存站點</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDayContent(day) {
+      const data = itineraryData.find(d => d.day === day);
+      document.getElementById('dayRegionBadge').textContent = data.region;
+      document.getElementById('dayMetaTop').textContent = `DAY ${String(data.day).padStart(2, '0')}・${data.date}（${data.weekZh || data.week}）`;
+      document.getElementById('daySubHeading').textContent = data.subHeading || data.title;
+      syncDaySlider(day);
+
+      const isFirst = day === 1;
+      const isLast = day === itineraryData.length;
+      document.getElementById('prevDayBottomBtn').disabled = isFirst;
+      document.getElementById('nextDayBottomBtn').disabled = isLast;
+
+      const typeBadgeMap = {
+        flight: { icon: 'fa-plane', color: 'text-[#56B4E9]' },
+        transport: { icon: 'fa-train-subway', color: 'text-[#E69F00]' },
+        spot: { icon: 'fa-location-dot', color: 'text-[#E05A47]' },
+        food: { icon: 'fa-utensils', color: 'text-[#2A9D8F]' },
+        shop: { icon: 'fa-bag-shopping', color: 'text-[#D4A359]' }
+      };
+
+      const plansABHtml = data.plansAB ? `
+        <div class="sketch-card p-3.5 bg-goldLight/45 border-gold/60 space-y-2">
+          <div class="text-xs font-bold text-[#8A5A10] flex items-center gap-1.5">
+            <i class="fa-solid fa-code-branch"></i> 01/31 路線方案選擇（共 2 種方式）
+          </div>
+          <div class="space-y-2">
+            ${data.plansAB.map((p, i) => `
+              <div class="bg-cream border-2 ${i === 0 ? 'border-matcha' : 'border-sand'} rounded-xl p-2.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="px-2 py-0.5 rounded text-xs font-bold ${i === 0 ? 'bg-matcha text-white' : 'bg-washi text-indigoInk border border-sand'}">${p.code}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-goldLight text-[#8A5A10] border border-gold/40">${p.tag}</span>
+                </div>
+                <div class="font-bold text-sm text-indigoInk">${p.title}</div>
+                <p class="text-xs text-gray-600 mt-0.5 leading-relaxed">${p.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const dayHeaderCard = isEditingDayMeta ? `
+        <div class="sketch-card p-4 bg-cream space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-indigoInk"><i class="fa-solid fa-sliders text-matcha mr-1"></i>修改當日行程資訊</span>
+            <button type="button" onclick="resetCurrentDayDefault()" class="text-xs text-terracotta underline">還原預設</button>
+          </div>
+          <input type="text" id="editDaySubHeading" value="${(data.subHeading || '').replace(/"/g, '&quot;')}" placeholder="當日短標（如：出發日）"
+            class="w-full bg-washi border border-sand rounded-xl px-3 py-1.5 text-sm font-bold" />
+          <input type="text" id="editDayTitle" value="${data.title.replace(/"/g, '&quot;')}" placeholder="當日主標題"
+            class="w-full bg-washi border border-sand rounded-xl px-3 py-1.5 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="editDayRegion" value="${data.region.replace(/"/g, '&quot;')}" placeholder="地區標籤"
+              class="bg-washi border border-sand rounded-xl px-3 py-1.5 text-xs" />
+            <input type="text" id="editDayPass" value="${(data.pass || '').replace(/"/g, '&quot;')}" placeholder="票券名稱（可留空）"
+              class="bg-washi border border-sand rounded-xl px-3 py-1.5 text-xs" />
+          </div>
+          <textarea id="editDayWarning" rows="2" placeholder="當日提醒／預約提示（可留空）"
+            class="w-full bg-washi border border-sand rounded-xl px-3 py-1.5 text-xs">${data.warning || ''}</textarea>
+          ${data.plansAB ? `
+            <div class="border-t border-dashed border-sand pt-2 space-y-1.5 text-xs">
+              <div class="font-bold text-[#8A5A10]">01/31 方案 A / 方案 B 內容修改</div>
+              <input type="text" id="editPlanA" value="${data.plansAB[0].title.replace(/"/g, '&quot;')}" class="w-full bg-washi border border-sand rounded-lg px-2.5 py-1.5 font-bold" />
+              <input type="text" id="editPlanADesc" value="${data.plansAB[0].desc.replace(/"/g, '&quot;')}" class="w-full bg-washi border border-sand rounded-lg px-2.5 py-1.5" />
+              <input type="text" id="editPlanB" value="${data.plansAB[1].title.replace(/"/g, '&quot;')}" class="w-full bg-washi border border-sand rounded-lg px-2.5 py-1.5 font-bold" />
+              <input type="text" id="editPlanBDesc" value="${data.plansAB[1].desc.replace(/"/g, '&quot;')}" class="w-full bg-washi border border-sand rounded-lg px-2.5 py-1.5" />
+            </div>
+          ` : ''}
+          <div class="flex justify-end gap-2 pt-1">
+            <button type="button" onclick="toggleEditDayMeta()" class="px-3 py-1.5 rounded-xl border border-sand bg-washi text-xs font-bold text-gray-600">取消</button>
+            <button type="button" onclick="saveDayMeta()" class="sketch-btn bg-matcha text-white px-4 py-1.5 text-xs font-bold">儲存修改</button>
+          </div>
+        </div>
+      ` : `
+        <div class="bg-cream/95 border border-sand rounded-2xl px-3.5 py-2.5 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-xs font-bold text-indigoInk leading-snug">${data.title}</p>
+            <button type="button" onclick="toggleEditDayMeta()" class="flex-shrink-0 text-[11px] font-bold px-2 py-0.5 rounded-lg bg-washi border border-sand text-indigoInk hover:border-matcha">
+              <i class="fa-solid fa-pen mr-1 text-matcha"></i>編輯當日
+            </button>
+          </div>
+          ${data.pass ? `<div class="pass-badge inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-bold"><i class="fa-solid fa-ticket"></i><span>${data.pass}</span></div>` : ''}
+          ${data.warning ? `<div class="alert-badge px-2.5 py-1.5 text-xs font-bold flex items-start gap-1.5 leading-relaxed"><i class="fa-solid fa-bell mt-0.5 text-terracotta"></i><span>${data.warning}</span></div>` : ''}
+        </div>
+      `;
+
+      const stopsHtml = data.stops.map((stop, idx) => {
+        if (editingStopIdx === idx) {
+          return renderStopFormHtml(stop);
+        }
+
+        const badgeInfo = typeBadgeMap[stop.type] || typeBadgeMap.spot;
+        const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(stop.map)}`;
+        const isExpanded = Boolean(expandedStops[`${currentDay}_${idx}`]);
+        const isConfirmed = stop.status === '已確認' || stop.status === '已預約';
+
+        return `
+          <div class="flex items-stretch gap-2">
+            <div class="flex flex-col items-center w-9 flex-shrink-0 pt-1">
+              <div class="w-8 h-8 rounded-full bg-cream border-2 border-sand flex items-center justify-center ${badgeInfo.color} shadow-sm">
+                <i class="fa-solid ${badgeInfo.icon} text-xs"></i>
+              </div>
+              ${idx < data.stops.length - 1 ? `<div class="flex-1 w-px border-l-2 border-dotted border-sand my-1"></div>` : ''}
+            </div>
+
+            <div class="flex-1 min-w-0 bg-cream border-2 ${stop.highlight ? 'border-terracotta/80' : isConfirmed ? 'border-[#9AC49A]' : 'border-sand'} rounded-2xl shadow-sm overflow-hidden">
+              <div class="p-2.5 flex items-center justify-between gap-2">
+                <button type="button" onclick="toggleSingleStopExpand(${idx})" class="flex items-center gap-2.5 flex-1 min-w-0 text-left">
+                  <span class="px-2 py-1.5 rounded-xl bg-[#FDF0C2] text-indigoInk font-bold text-xs flex-shrink-0 text-center min-w-[46px]">
+                    ${stop.timeLabel || '未定'}
+                  </span>
+                  <div class="min-w-0 flex-1">
+                    <div class="font-bold text-sm text-indigoInk leading-snug break-words">${stop.name}</div>
+                    <div class="text-[11px] text-gray-400 truncate mt-0.5">${stop.subtitle || data.region}</div>
+                  </div>
+                </button>
+
+                <button type="button" onclick="toggleSingleStopExpand(${idx})" class="flex items-center gap-1 flex-shrink-0">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${isConfirmed ? 'bg-[#E5F6E5] text-[#2F7A2F]' : 'bg-[#FFF3D6] text-[#B07D12]'}">
+                    ${stop.status || '待確認'}
+                  </span>
+                  <i class="fa-solid ${isExpanded ? 'fa-chevron-up' : 'fa-chevron-down'} text-xs text-gray-400"></i>
+                </button>
+              </div>
+
+              ${isExpanded ? `
+                <div class="px-3 pb-3 pt-2 border-t border-dashed border-sand bg-washi/60 space-y-2.5 text-xs">
+                  <p class="text-gray-700 leading-relaxed">${stop.note}</p>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${stop.guideId ? `
+                        <button type="button" onclick="jumpToGuide('${stop.guideId}', ${data.day})"
+                          class="px-2.5 py-1 rounded-full bg-indigoInk text-white font-bold">
+                          <i class="fa-solid fa-book-open mr-1"></i>GUIDE 指南
+                        </button>
+                      ` : ''}
+                      <a href="${mapUrl}" target="_blank" rel="noopener"
+                        class="px-2.5 py-1 rounded-full bg-matchaLight text-matcha font-bold">
+                        <i class="fa-solid fa-location-arrow mr-1"></i>Google 地圖
+                      </a>
+                    </div>
+                    <div class="flex items-center gap-2 font-bold">
+                      <button type="button" onclick="startEditStop(${idx})" class="text-matcha hover:underline">
+                        <i class="fa-solid fa-pen"></i> 修改
+                      </button>
+                      <button type="button" onclick="deleteStop(${idx})" class="text-terracotta hover:underline">
+                        <i class="fa-solid fa-trash-can"></i> 刪除
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <a href="${mapUrl}" target="_blank" rel="noopener"
+              class="w-12 flex-shrink-0 bg-cream border-2 border-sand rounded-2xl flex flex-col items-center justify-center gap-0.5 text-indigoInk hover:border-matcha active:scale-95">
+              <i class="fa-solid fa-location-dot text-terracotta text-sm"></i>
+              <span class="text-[11px] font-bold">導航</span>
+            </a>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('dayContent').innerHTML = `
+        ${dayHeaderCard}
+        ${plansABHtml}
+        <div class="space-y-2.5">${stopsHtml}</div>
+        ${isAddingStop
+          ? renderStopFormHtml({})
+          : `<button type="button" onclick="openAddStopForm()" class="w-full py-2.5 rounded-2xl border-2 border-dashed border-matcha bg-cream/80 text-matcha font-bold text-xs flex items-center justify-center gap-1.5 hover:bg-matchaLight/40">
+               <i class="fa-solid fa-plus"></i> 新增當日行程站點
+             </button>`
+        }
+      `;
+    }
+
+    function setActiveGuidePill(cat) {
+      document.querySelectorAll('.guide-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.remove('bg-cream', 'text-indigoInk', 'border', 'border-sand');
+          btn.classList.add('bg-indigoInk', 'text-white');
+        } else {
+          btn.classList.remove('bg-indigoInk', 'text-white');
+          btn.classList.add('bg-cream', 'text-indigoInk', 'border', 'border-sand');
+        }
+      });
+    }
+
+    function filterGuide(cat, el) {
+      setActiveGuidePill(cat);
+      renderGuide(cat, null);
+    }
+
+    function renderGuide(category, highlightedId) {
+      const filtered = category === 'all' ? guideData : guideData.filter(g => g.category === category);
+      document.getElementById('guideList').innerHTML = filtered.map(item => {
+        const gMapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.mapQuery)}`;
+        const isHighlighted = highlightedId === item.id;
+
+        return `
+          <article id="guide-card-${item.id}" class="sketch-card p-5 space-y-3.5 ${isHighlighted ? 'guide-highlight bg-goldLight/25' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-matchaLight text-matcha">${item.tag}</span>
+              <a href="${gMapUrl}" target="_blank" rel="noopener" class="text-xs font-bold text-matcha hover:underline flex items-center gap-1">
+                <i class="fa-solid fa-map-pin"></i> 地圖連結
+              </a>
+            </div>
+
+            <div>
+              <h3 class="font-serif font-bold text-xl text-indigoInk leading-snug">${item.title}</h3>
+              <p class="text-sm text-terracotta font-medium mt-1">${item.subtitle}</p>
+            </div>
+
+            ${item.osmUrl ? `
+              <div class="space-y-1.5">
+                <div class="text-xs font-bold text-gray-500 flex items-center gap-1">
+                  <i class="fa-solid fa-map text-matcha"></i> ${item.osmLabel}
+                </div>
+                <div class="rounded-xl overflow-hidden border-2 border-sand h-44">
+                  <iframe width="100%" height="100%" frameborder="0" scrolling="no" src="${item.osmUrl}"></iframe>
+                </div>
+              </div>
+            ` : ''}
+
+            ${item.food && item.food.length ? `
+              <div class="bg-terracottaLight/55 border border-terracotta/30 rounded-xl p-3.5 space-y-1.5">
+                <div class="text-sm font-bold text-terracotta flex items-center gap-1.5">
+                  <i class="fa-solid fa-utensils"></i> 建議吃的美食
+                </div>
+                <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1 leading-relaxed">
+                  ${item.food.map(f => `<li>${f}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            ${item.souvenir && item.souvenir.length ? `
+              <div class="bg-matchaLight/65 border border-matcha/30 rounded-xl p-3.5 space-y-1.5">
+                <div class="text-sm font-bold text-[#466646] flex items-center gap-1.5">
+                  <i class="fa-solid fa-gift"></i> 建議買的伴手禮
+                </div>
+                <ul class="list-disc pl-5 text-sm text-gray-700 space-y-1 leading-relaxed">
+                  ${item.souvenir.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            <div class="border-t border-dashed border-sand pt-3 text-[15px] text-gray-700 leading-7 whitespace-pre-line">
+              ${item.content}
+            </div>
+
+            <div class="bg-goldLight/80 border border-gold/40 rounded-xl p-3.5 text-sm text-indigoInk leading-relaxed">
+              ${item.trivia}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function savePrep() {
+      localStorage.setItem('kansai2027_prep', JSON.stringify(prepGroups));
+    }
+
+    function togglePrepItem(groupIdx, itemId) {
+      const grp = prepGroups[groupIdx];
+      if (!grp) return;
+      const item = grp.items.find(i => i.id === itemId);
+      if (item) {
+        item.checked = !item.checked;
+        savePrep();
+        renderPrepChecklist();
+      }
+    }
+
+    function startEditPrepItem(itemId) {
+      editingPrepId = itemId;
+      renderPrepChecklist();
+      const input = document.getElementById(`edit-prep-input-${itemId}`);
+      if (input) {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }
+    }
+
+    function saveEditPrepItem(groupIdx, itemId) {
+      const input = document.getElementById(`edit-prep-input-${itemId}`);
+      if (!input) return;
+      const newText = input.value.trim();
+      const grp = prepGroups[groupIdx];
+      if (grp && newText) {
+        const item = grp.items.find(i => i.id === itemId);
+        if (item) item.text = newText;
+        savePrep();
+      }
+      editingPrepId = null;
+      renderPrepChecklist();
+    }
+
+    function cancelEditPrepItem() {
+      editingPrepId = null;
+      renderPrepChecklist();
+    }
+
+    function deletePrepItem(groupIdx, itemId) {
+      const grp = prepGroups[groupIdx];
+      if (!grp) return;
+      grp.items = grp.items.filter(i => i.id !== itemId);
+      if (editingPrepId === itemId) editingPrepId = null;
+      savePrep();
+      renderPrepChecklist();
+    }
+
+    function addPrepItem() {
+      const groupSelect = document.getElementById('newPrepGroup');
+      const input = document.getElementById('newPrepText');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const targetGroupName = groupSelect.value || "其他";
+      let grp = prepGroups.find(g => g.group === targetGroupName);
+      if (!grp) {
+        grp = { group: targetGroupName, items: [] };
+        prepGroups.push(grp);
+      }
+
+      grp.items.push({
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        text,
+        checked: false
+      });
+
+      input.value = '';
+      savePrep();
+      renderPrepChecklist();
+    }
+
+    function renderPrepChecklist() {
+      let total = 0;
+      let done = 0;
+      prepGroups.forEach(g => {
+        g.items.forEach(i => {
+          total++;
+          if (i.checked) done++;
+        });
+      });
+      document.getElementById('prepProgressBadge').textContent = `${done} / ${total} 完成`;
+
+      document.getElementById('prepChecklistContainer').innerHTML = prepGroups.map((g, gIdx) => `
+        <div class="bg-washi border border-sand rounded-2xl p-3 space-y-2">
+          <div class="text-xs font-bold text-indigoInk flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-matcha"></span> ${g.group}
+            </span>
+            <span class="text-[11px] text-gray-400">${g.items.filter(i => i.checked).length}/${g.items.length}</span>
+          </div>
+          ${g.items.length === 0
+            ? `<div class="text-xs text-gray-400 py-1.5 px-2">尚無項目，可在上方選擇「${g.group}」新增。</div>`
+            : `<div class="space-y-1.5">
+                ${g.items.map(item => {
+                  const isEditingThis = editingPrepId === item.id;
+                  if (isEditingThis) {
+                    return `
+                      <div class="flex items-center gap-1.5 bg-cream border-2 border-matcha rounded-xl px-2.5 py-1.5">
+                        <input id="edit-prep-input-${item.id}" type="text" value="${item.text.replace(/"/g, '&quot;')}"
+                          onkeydown="if(event.key==='Enter') saveEditPrepItem(${gIdx}, '${item.id}'); if(event.key==='Escape') cancelEditPrepItem();"
+                          class="flex-1 min-w-0 bg-washi border border-sand rounded-lg px-2 py-1 text-sm focus:outline-none focus:border-matcha" />
+                        <button type="button" onclick="saveEditPrepItem(${gIdx}, '${item.id}')" class="px-2.5 py-1 rounded-lg bg-matcha text-white text-xs font-bold">儲存</button>
+                        <button type="button" onclick="cancelEditPrepItem()" class="px-2 py-1 rounded-lg bg-washi border border-sand text-xs text-gray-500">取消</button>
+                      </div>
+                    `;
+                  }
+
+                  return `
+                    <div class="flex items-start justify-between gap-2 bg-cream border border-sand/80 rounded-xl px-3 py-2">
+                      <button type="button" onclick="togglePrepItem(${gIdx}, '${item.id}')" class="flex items-start gap-2.5 flex-1 min-w-0 text-left">
+                        <span class="mt-0.5 w-4 h-4 rounded flex-shrink-0 border-2 flex items-center justify-center transition-colors
+                          ${item.checked ? 'bg-matcha border-matcha text-white' : 'bg-washi border-gray-400 text-transparent'}">
+                          <i class="fa-solid fa-check text-[10px]"></i>
+                        </span>
+                        <span class="text-sm leading-snug break-words ${item.checked ? 'line-through text-gray-400' : 'text-indigoInk font-medium'}">${item.text}</span>
+                      </button>
+                      <div class="flex items-center gap-1.5 flex-shrink-0 pt-0.5">
+                        <button type="button" onclick="startEditPrepItem('${item.id}')" aria-label="修改項目"
+                          class="text-gray-400 hover:text-matcha px-1 py-0.5 text-xs" title="修改">
+                          <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deletePrepItem(${gIdx}, '${item.id}')" aria-label="刪除項目"
+                          class="text-gray-400 hover:text-terracotta px-1 py-0.5 text-xs" title="刪除">
+                          <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+          }
+        </div>
+      `).join('');
+    }
+
+    function saveRate() {
+      const rate = parseFloat(document.getElementById('exchangeRate').value);
+      if (!isNaN(rate) && rate > 0) {
+        localStorage.setItem('kansai2027_rate', rate);
+        updateCalcDisplay();
+        renderExpenses();
+      }
+    }
+
+    function calcInput(val) {
+      if (val === 'C') currentCalc = "";
+      else if (val === 'DEL') currentCalc = currentCalc.slice(0, -1);
+      else currentCalc += val;
+      document.getElementById('calcFormula').textContent = currentCalc || "0";
+      tryEvalPreview();
+    }
+
+    function tryEvalPreview() {
+      if (!currentCalc) {
+        updateCalcDisplay(0);
+        return;
+      }
+      const cleanExpr = currentCalc.replace(/[^0-9+\-*/.]/g, '').replace(/[+\-*/.]+$/, '');
+      try {
+        if (cleanExpr) {
+          const res = Function('"use strict";return (' + cleanExpr + ')')();
+          if (isFinite(res)) updateCalcDisplay(Math.round(res));
+        }
+      } catch (e) {}
+    }
+
+    function calcEqual() {
+      if (!currentCalc) return;
+      const cleanExpr = currentCalc.replace(/[^0-9+\-*/.]/g, '').replace(/[+\-*/.]+$/, '');
+      try {
+        const res = Function('"use strict";return (' + cleanExpr + ')')();
+        if (isFinite(res)) {
+          const rounded = Math.round(res);
+          document.getElementById('calcFormula').textContent = `${cleanExpr} =`;
+          currentCalc = String(rounded);
+          updateCalcDisplay(rounded);
+        }
+      } catch (e) {
+        document.getElementById('calcFormula').textContent = "算式錯誤";
+      }
+    }
+
+    function updateCalcDisplay(jpyVal) {
+      const jpy = jpyVal !== undefined ? jpyVal : parseFloat(document.getElementById('calcJpyResult').textContent.replace(/,/g, '')) || 0;
+      const rate = parseFloat(document.getElementById('exchangeRate').value) || 0.215;
+      const twd = Math.round(jpy * rate);
+      document.getElementById('calcJpyResult').textContent = jpy.toLocaleString();
+      document.getElementById('calcTwdResult').textContent = twd.toLocaleString();
+    }
+
+    function fillAmountFromCalc() {
+      const jpy = parseFloat(document.getElementById('calcJpyResult').textContent.replace(/,/g, '')) || 0;
+      if (jpy > 0) document.getElementById('expenseJpy').value = jpy;
+    }
+
+    function handlePhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      document.getElementById('photoLabel').textContent = "照片處理中...";
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 320;
+          canvas.width = maxW;
+          canvas.height = img.height * (maxW / img.width);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          selectedPhotoBase64 = canvas.toDataURL('image/jpeg', 0.7);
+          document.getElementById('photoLabel').textContent = "已選取照片 ✓";
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addExpense() {
+      const nameInput = document.getElementById('expenseName');
+      const jpyInput = document.getElementById('expenseJpy');
+      const name = nameInput.value.trim();
+      const jpy = parseFloat(jpyInput.value);
+
+      if (!name || isNaN(jpy) || jpy <= 0) {
+        alert("請輸入品項名稱與正確的日幣金額！");
+        return;
+      }
+
+      const now = new Date();
+      const timeStr = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+
+      expenses.unshift({
+        id: Date.now(),
+        name,
+        jpy: Math.round(jpy),
+        photo: selectedPhotoBase64,
+        time: timeStr
+      });
+
+      try {
+        localStorage.setItem('kansai2027_expenses', JSON.stringify(expenses));
+      } catch (e) {
+        alert("手機儲存空間已滿，建議刪除部分含照片的舊紀錄！");
+        expenses.shift();
+        return;
+      }
+
+      nameInput.value = "";
+      jpyInput.value = "";
+      selectedPhotoBase64 = "";
+      document.getElementById('expensePhoto').value = "";
+      document.getElementById('photoLabel').textContent = "附收據 / 戰利品照片 (選填)";
+      renderExpenses();
+    }
+
+    function deleteExpense(id) {
+      expenses = expenses.filter(item => item.id !== id);
+      localStorage.setItem('kansai2027_expenses', JSON.stringify(expenses));
+      renderExpenses();
+    }
+
+    function clearAllExpenses() {
+      if (expenses.length === 0) return;
+      if (confirm("確定要清空所有記帳紀錄嗎？此動作無法復原。")) {
+        expenses = [];
+        localStorage.removeItem('kansai2027_expenses');
+        renderExpenses();
+      }
+    }
+
+    function exportExpensesExcel() {
+      if (expenses.length === 0) {
+        alert("目前尚無記帳資料可匯出！");
+        return;
+      }
+      const rate = parseFloat(document.getElementById('exchangeRate').value) || 0.215;
+      const totalJpy = expenses.reduce((sum, item) => sum + item.jpy, 0);
+      const totalTwd = Math.round(totalJpy * rate);
+
+      const rowsHtml = expenses.map((item, idx) => {
+        const twd = Math.round(item.jpy * rate);
+        const safeName = item.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td>${item.time}</td>
+            <td>${safeName}</td>
+            <td style="text-align:right;">${item.jpy}</td>
+            <td style="text-align:right;">${twd}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const excelHtml = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <style>
+            table { border-collapse: collapse; font-family: "Microsoft JhengHei", Arial, sans-serif; }
+            th { background-color: #6B8E6B; color: #FFFFFF; border: 1px solid #999; padding: 6px 10px; }
+            td { border: 1px solid #CCC; padding: 6px 10px; }
+            .total-row td { background-color: #FDF6E9; font-weight: bold; border-top: 2px solid #3D405B; }
+          </style>
+        </head>
+        <body>
+          <h3>2027 關西冬日慢旅記帳明細（匯率 1 JPY = ${rate} TWD）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th>序號</th>
+                <th>記帳時間</th>
+                <th>品項名稱</th>
+                <th>日幣 (JPY)</th>
+                <th>約合台幣 (TWD)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+              <tr class="total-row">
+                <td colspan="3">總計支出</td>
+                <td style="text-align:right;">${totalJpy}</td>
+                <td style="text-align:right;">${totalTwd}</td>
+              </tr>
+            </tbody>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '2027關西旅遊記帳明細.xls';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function renderExpenses() {
+      const rate = parseFloat(document.getElementById('exchangeRate').value) || 0.215;
+      const listEl = document.getElementById('expenseList');
+
+      const totalJpy = expenses.reduce((sum, item) => sum + item.jpy, 0);
+      const totalTwd = Math.round(totalJpy * rate);
+
+      document.getElementById('totalJpy').textContent = `¥${totalJpy.toLocaleString()}`;
+      document.getElementById('totalTwd').textContent = `(約 NT$${totalTwd.toLocaleString()})`;
+
+      if (expenses.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 text-sm text-gray-400">
+            <i class="fa-solid fa-receipt text-2xl mb-1.5 block opacity-40"></i>
+            尚未有任何花費紀錄，快來記下第一筆抹茶或美食吧！
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = expenses.map(item => {
+        const twd = Math.round(item.jpy * rate);
+        return `
+          <div class="bg-washi border border-sand rounded-xl p-3 flex items-center justify-between gap-2.5">
+            ${item.photo ? `
+              <img src="${item.photo}" alt="縮圖" class="w-12 h-12 rounded-lg object-cover border border-sand flex-shrink-0" />
+            ` : `
+              <div class="w-12 h-12 rounded-lg bg-cream border border-sand flex items-center justify-center text-matcha flex-shrink-0">
+                <i class="fa-solid fa-yen-sign"></i>
+              </div>
+            `}
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-sm text-indigoInk truncate">${item.name}</div>
+              <div class="text-xs text-gray-400 mt-0.5">${item.time}</div>
+            </div>
+            <div class="text-right flex-shrink-0">
+              <div class="font-bold text-sm text-indigoInk">¥${item.jpy.toLocaleString()}</div>
+              <div class="text-xs font-bold text-terracotta">NT$${twd.toLocaleString()}</div>
+            </div>
+            <button onclick="deleteExpense(${item.id})" class="text-gray-300 hover:text-terracotta px-1">
+              <i class="fa-solid fa-xmark text-base"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>
